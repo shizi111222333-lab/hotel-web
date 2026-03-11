@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM HOTEL | 酒店营销专家</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+        
+        /* 页面切换动画 */
+        .page-fade { transition: opacity 0.4s ease, transform 0.4s ease; }
+        .hidden-page { display: none; opacity: 0; transform: translateY(20px); }
+
+        /* 动态海洋背景 */
+        @keyframes oceanFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-island {
+            background: linear-gradient(-45deg, #004e92, #000428, #0052d4, #4361ee);
+            background-size: 400% 400%;
+            animation: oceanFlow 15s ease infinite;
+            position: relative;
+        }
+        .hero-island::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-size: cover; background-position: center; opacity: 0.7;
+        }
+
+        /* 锚点偏移 */
+        #about-intro-section, #data-section, #contact-section {
+            scroll-margin-top: 100px;
+        }
+
+        /* 大尺寸卡片 */
+        .mega-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .mega-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 40px 80px -20px rgba(59, 130, 246, 0.3);
+            background-color: #ffffff;
+        }
+
+        .success-banner { background-color: #0a0a0a; border-radius: 40px; overflow: hidden; }
+        
+        .input-line { background: transparent; border-bottom: 1px solid #444; transition: border-color 0.3s; color: white; }
+        .input-line:focus { border-bottom-color: #3b82f6; outline: none; }
+        
+        .stat-number {
+            background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="fixed w-full z-50 px-8 py-5 flex justify-between items-center text-white backdrop-blur-xl bg-black/20 border-b border-white/10">
+        <div class="flex items-center space-x-12">
+            <div class="text-3xl font-black tracking-tighter uppercase cursor-pointer" onclick="showPage('home')">BM <span class="text-blue-400">HOTEL</span></div>
+            <div class="hidden md:flex space-x-8 text-sm font-bold uppercase tracking-widest">
+                <a href="javascript:void(0)" onclick="showPage('about')" class="hover:text-blue-400 transition">关于我们</a>
+                <a href="javascript:void(0)" onclick="showPage('home', 'data-section')" class="hover:text-blue-400 transition">数据实力</a>
+                <a href="javascript:void(0)" onclick="showPage('home', 'contact-section')" class="hover:text-blue-400 transition">联系我们</a>
+            </div>
+        </div>
+        <button class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-bold transition shadow-lg shadow-blue-500/30">预约演示</button>
+    </nav>
+
+    <main id="home-page" class="page-fade">
+        <section class="hero-island h-screen flex items-center justify-center text-white text-center px-6 pt-20">
+            <div class="relative z-10 max-w-5xl">
+                <span class="inline-block px-4 py-1 border border-blue-400 text-blue-400 text-xs font-bold rounded-full mb-6 uppercase tracking-widest">Island Tech Specialists</span>
+                <h1 class="text-5xl md:text-8xl font-black mb-8 leading-tight">助力直接预订<br><span class="text-blue-400">业务生长</span></h1>
+                <p class="text-lg md:text-2xl font-light mb-12 text-gray-200">引领全球酒店数字技术未来，结合最先进的预订引擎与数字营销。</p>
+                <button class="bg-white text-black px-12 py-5 rounded-full font-black text-lg hover:bg-blue-600 hover:text-white transition transform hover:scale-110 shadow-2xl">立即开启企业演示</button>
+            </div>
+        </section>
+
+        <section id="solutions-section" class="py-32 px-6 max-w-[1600px] mx-auto text-center">
+            <h2 class="text-sm font-black text-blue-600 uppercase tracking-widest mb-4">核心服务能力</h2>
+            <h3 class="text-4xl md:text-5xl font-bold mb-16 text-slate-900">数字营销与品牌曝光</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                <div class="mega-card bg-white p-10 rounded-[2.5rem] border border-gray-100 group shadow-sm">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 font-black text-xl mb-8 group-hover:bg-blue-600 group-hover:text-white transition-colors">01</div>
+                    <h4 class="text-xl font-extrabold mb-4 leading-snug">分销渠道成本优化</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">智能平衡 OTA 曝光权重，通过大数据分析降低高额佣金支出，将第三方依赖转化为直销收益。</p>
+                </div>
+                <div class="mega-card bg-white p-10 rounded-[2.5rem] border border-gray-100 group shadow-sm">
+                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 font-black text-xl mb-8 group-hover:bg-green-600 group-hover:text-white transition-colors">02</div>
+                    <h4 class="text-xl font-extrabold mb-4 leading-snug">下一代直订转化引擎</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">引领岛国酒店预订技术的未来。内置营销心理诱导与极简支付流程，显著减少订单流失。</p>
+                </div>
+                <div class="mega-card bg-white p-10 rounded-[2.5rem] border border-gray-100 group shadow-sm">
+                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 font-black text-xl mb-8 group-hover:bg-purple-600 group-hover:text-white transition-colors">03</div>
+                    <h4 class="text-xl font-extrabold mb-4 leading-snug">全链路搜索渗透</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">深度覆盖 Google Hotel Ads 与品牌 SEO，在客户搜索海岛酒店的黄金阶段精准占据高价值位点。</p>
+                </div>
+                <div class="mega-card bg-white p-10 rounded-[2.5rem] border border-gray-100 group shadow-sm">
+                    <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600 font-black text-xl mb-8 group-hover:bg-orange-600 group-hover:text-white transition-colors">04</div>
+                    <h4 class="text-xl font-extrabold mb-4 leading-snug">动态再营销与流量闭环</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">精准识别并再次触达高意向海岛游客，通过销售渠道深度引流，促成从流量到预订的最终闭环。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-intro-section" class="px-6 py-24 max-w-[1400px] mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight italic">“ 我们的使命是为您带来更多直接预订 ”</h2>
+                <div class="w-24 h-2 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+            <div class="success-banner flex flex-col lg:flex-row items-center">
+                <div class="p-12 lg:p-24 lg:w-3/5 text-white">
+                    <h4 class="text-4xl md:text-6xl font-bold mb-8 leading-tight">开启商业成功之路<br>和净亲和力</h4>
+                    <p class="text-gray-400 text-lg md:text-xl mb-12">准备好迈出第一步，迈向更高效、更灵活、以顾客为中心的酒店服务模式了吗？</p>
+                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-12 py-5 rounded-full font-bold text-lg transition shadow-xl">预约演示</button>
+                </div>
+                <div class="lg:w-2/5 w-full min-h-[500px]">
+                    <img src="https://images.pexels.com/photos/7643924/pexels-photo-7643924.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full h-full object-cover" alt="Successful Business">
+                </div>
+            </div>
+        </section>
+
+        <section id="data-section" class="py-32 px-6 bg-slate-900 text-white text-center border-y border-white/5">
+            <h3 class="text-4xl md:text-6xl font-black mb-6">我们的数据，您的信心</h3>
+            <p class="text-blue-400 text-xl font-bold tracking-[0.3em] uppercase mb-24">全球市场平均表现提升</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-7xl mx-auto">
+                <div class="p-12 border border-white/10 rounded-[4rem] bg-white/5 backdrop-blur-md">
+                    <div class="stat-number text-7xl font-black mb-6">+35%</div>
+                    <div class="text-2xl font-bold mb-4">直接预订量增长</div>
+                    <p class="text-gray-400 leading-relaxed">优化预订引擎逻辑，减少对 OTA 依赖。</p>
+                </div>
+                <div class="p-12 border border-white/10 rounded-[4rem] bg-white/5 backdrop-blur-md">
+                    <div class="stat-number text-7xl font-black mb-6">-20%</div>
+                    <div class="text-2xl font-bold mb-4">分销成本降低</div>
+                    <p class="text-gray-400 leading-relaxed">精准营销大幅降低每一笔订单获客成本。</p>
+                </div>
+                <div class="p-12 border border-white/10 rounded-[4rem] bg-white/5 backdrop-blur-md">
+                    <div class="stat-number text-7xl font-black mb-6">98%</div>
+                    <div class="text-2xl font-bold mb-4">客户满意度</div>
+                    <p class="text-gray-400 leading-relaxed">全天候极速技术支持，贴合当地运营节奏。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="py-32 px-6 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div class="text-left">
+                    <h3 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">获取您的定制增长报告</h3>
+                    <p class="text-gray-400 text-xl font-light leading-relaxed">输入您的企业邮箱，我们的专家将根据您的酒店规模提供专属数字化增长方案。</p>
+                </div>
+                <div class="bg-white/5 p-12 rounded-[3.5rem] border border-white/10 text-left">
+                    <div class="mb-10">
+                        <label class="block text-sm font-black text-gray-400 mb-4 uppercase tracking-[0.2em]">工作邮箱*</label>
+                        <input type="email" placeholder="name@company.com" class="w-full py-4 text-2xl input-line focus:border-blue-500">
+                    </div>
+                    <p class="text-[10px] text-gray-500 leading-relaxed mb-10">BM-酒店需要您提供的联系信息，以便就我们的产品和服务与您联系。</p>
+                    <button class="w-full bg-blue-600 hover:bg-blue-500 text-white px-12 py-5 rounded-full font-black text-lg transition shadow-xl">获取定制报告</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="about-page" class="page-fade hidden-page pt-32 bg-white min-h-screen text-left">
+        <div class="max-w-7xl mx-auto px-8 py-20">
+            <div class="flex flex-col lg:flex-row gap-20 items-center mb-32">
+                <div class="lg:w-1/2">
+                    <h2 class="text-blue-600 font-black tracking-widest uppercase mb-4 text-sm">WHO WE ARE</h2>
+                    <h3 class="text-5xl md:text-7xl font-black text-slate-900 mb-10 leading-tight">重塑<br>酒店直销主权</h3>
+                    <p class="text-xl text-gray-500 leading-relaxed mb-8">
+                        BM HOTEL 致力于改变海岛酒店被 OTA 流量绑架的现状。我们融合前沿的数字技术与岛国本地金融支付系统，为您打造最具竞争力的直销生态链。
+                    </p>
+                    <button onclick="showPage('home')" class="bg-slate-900 text-white px-12 py-4 rounded-full font-bold hover:bg-blue-600 transition">返回首页探索</button>
+                </div>
+                <div class="lg:w-1/2 rounded-[4rem] overflow-hidden shadow-2xl">
+                    <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Team Work">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 py-20 border-t border-gray-100">
+                <div>
+                    <h4 class="text-2xl font-bold mb-4 text-blue-600">技术驱动</h4>
+                    <p class="text-gray-500">持续投资 AI 算法，确保您的酒店价格在市场中始终保持最佳竞争力。</p>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-4 text-blue-600">本地深耕</h4>
+                    <p class="text-gray-500">理解海岛淡旺季节奏，系统内置自动化季节性营销策略。</p>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-4 text-blue-600">透明交付</h4>
+                    <p class="text-gray-500">拒绝隐藏收费，我们与您的预订增长目标深度绑定。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-24 px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20 border-b border-white/10 pb-20 text-left">
+            <div>
+                <div class="text-4xl font-black mb-6 italic tracking-tighter uppercase">BM HOTEL</div>
+                <p class="text-gray-500 text-lg font-light">全球酒店营销数字化领航者</p>
+            </div>
+            <div class="space-y-4">
+                <h5 class="text-blue-400 font-bold text-sm uppercase tracking-widest">企业联系</h5>
+                <p class="text-gray-400 font-mono">Email: XXX@xx.com</p>
+                <p class="text-gray-400">ID: REG-2026-BM</p>
+            </div>
+            <div class="space-y-4">
+                <h5 class="text-blue-400 font-bold text-sm uppercase tracking-widest">总部地址</h5>
+                <p class="text-gray-400 leading-relaxed">海岛商务中心 BM 大厦 8 层<br>Suite 808, Business Plaza</p>
+            </div>
+        </div>
+        <div class="pt-12 text-center text-gray-600 text-[10px] tracking-[0.5em] uppercase">
+            © 2026 BM HOTEL - ALL RIGHTS RESERVED
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId, scrollToId = null) {
+            const home = document.getElementById('home-page');
+            const about = document.getElementById('about-page');
+            
+            // 如果要去“关于我们”页
+            if (pageId === 'about') {
+                home.classList.add('hidden-page');
+                setTimeout(() => {
+                    home.style.display = 'none';
+                    about.style.display = 'block';
+                    setTimeout(() => about.classList.remove('hidden-page'), 50);
+                }, 400);
+            } 
+            // 如果要去首页
+            else {
+                about.classList.add('hidden-page');
+                setTimeout(() => {
+                    about.style.display = 'none';
+                    home.style.display = 'block';
+                    setTimeout(() => {
+                        home.classList.remove('hidden-page');
+                        // 如果有指定锚点（如数据实力），则滚动
+                        if (scrollToId) {
+                            const target = document.getElementById(scrollToId);
+                            if (target) target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 50);
+                }, 400);
+            }
+            // 默认切页时回到顶部
+            if (!scrollToId) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
